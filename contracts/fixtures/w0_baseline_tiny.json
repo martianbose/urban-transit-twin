@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "scenario_id": "scn_w0_baseline_tiny",
+  "anchor_utc": "2026-12-21T00:00:00Z",
+  "bucket_seconds": 300,
+  "horizon_buckets": 2,
+  "conservation_eps": 1e-6,
+  "nodes": [
+    {"node_id": "hub_airport_t1", "kind": "hub", "name": "Airport Terminal 1", "lat": 3.15, "lon": 101.70, "is_accessible_hub": true, "concourse_area_m2": 2000.0},
+    {"node_id": "stn_rail_central", "kind": "stn", "name": "Central Rail", "lat": 3.13, "lon": 101.68, "is_accessible_hub": true, "concourse_area_m2": 1500.0},
+    {"node_id": "wp_skywalk_mid", "kind": "wp", "name": "Skywalk Midpoint", "lat": 3.14, "lon": 101.69, "is_accessible_hub": false, "concourse_area_m2": 300.0}
+  ],
+  "edges": [
+    {"edge_id": "e_rail_air_rail", "src": "hub_airport_t1", "dst": "stn_rail_central", "mode": "rail", "length_m": 4200.0, "free_flow_sec": 360.0, "capacity_per_hr": 6000.0, "transfer_penalty_sec": 0.0, "accessibility": {"step_free": true, "elevator_operational": true, "max_grade_pct": 1.5, "tactile_paving": true}},
+    {"edge_id": "e_xfer_hub_walk", "src": "hub_airport_t1", "dst": "wp_skywalk_mid", "mode": "xfer", "length_m": 180.0, "free_flow_sec": 150.0, "capacity_per_hr": 1800.0, "transfer_penalty_sec": 180.0, "accessibility": {"step_free": false, "elevator_operational": false, "max_grade_pct": 12.0, "tactile_paving": false}},
+    {"edge_id": "e_walk_skywalk", "src": "wp_skywalk_mid", "dst": "stn_rail_central", "mode": "walk", "length_m": 320.0, "free_flow_sec": 260.0, "capacity_per_hr": 1500.0, "transfer_penalty_sec": 0.0, "accessibility": {"step_free": false, "elevator_operational": false, "max_grade_pct": 10.0, "tactile_paving": false}}
+  ],
+  "demand": [
+    {"bucket_idx": 0, "origin_node_id": "hub_airport_t1", "dest_node_id": "stn_rail_central", "pax_count": 120.0, "require_step_free": true}
+  ],
+  "interventions": []
+}
